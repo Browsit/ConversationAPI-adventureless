@@ -50,6 +50,20 @@ public class ConversationsProviderImpl implements ConversationsProvider {
     @Override
     public Conversation createConversation(UUID userId) {
         ConversationAudience audience = this.audienceFactory.apply(userId);
+        return this.createConversation(userId, audience);
+    }
+
+    @Override
+    public Conversation createConversation(UUID userId, ConversationAudience audience) {
+        if (userId == null) {
+            throw new IllegalArgumentException("User ID can't be null");
+        }
+        if (audience == null) {
+            throw new IllegalArgumentException("Audience can't be null");
+        }
+        if (!userId.equals(audience.getUniqueId())) {
+            throw new IllegalArgumentException("Audience unique ID must match user ID");
+        }
         ConversationImpl conversation = new ConversationImpl(this, audience);
         this.conversations.add(conversation);
         return conversation;

@@ -2,6 +2,7 @@ package org.browsit.conversations.api.provider;
 
 import java.util.Optional;
 import java.util.UUID;
+import org.browsit.conversations.api.audience.ConversationAudience;
 import org.browsit.conversations.api.data.Conversation;
 
 /**
@@ -21,6 +22,10 @@ public interface ConversationsProvider {
      * @return The conversation.
      */
     Conversation createConversation(UUID userId);
+
+    default Conversation createConversation(UUID userId, ConversationAudience audience) {
+        throw new UnsupportedOperationException("Custom conversation audiences are not supported");
+    }
 
     /**
      * Gets the conversation of the given user.

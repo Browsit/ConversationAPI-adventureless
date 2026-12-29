@@ -2,6 +2,7 @@ package org.browsit.conversations.api;
 
 import java.util.Optional;
 import java.util.UUID;
+import org.browsit.conversations.api.audience.ConversationAudience;
 import org.browsit.conversations.api.data.Conversation;
 import org.browsit.conversations.api.provider.ConversationsProvider;
 
@@ -46,6 +47,11 @@ public final class Conversations {
     public static Conversation create(UUID userId) {
         validateProvider();
         return Conversations.provider.createConversation(userId);
+    }
+
+    public static Conversation create(UUID userId, ConversationAudience audience) {
+        validateProvider();
+        return Conversations.provider.createConversation(userId, audience);
     }
 
     /**
