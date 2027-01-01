@@ -1,4 +1,4 @@
-package org.browsit.conversations.bukkit;
+package org.browsit.conversations.bukkit.action;
 
 import java.lang.reflect.Method;
 import java.util.Iterator;
@@ -21,7 +21,7 @@ import org.bukkit.plugin.java.JavaPlugin;
  * <p>
  * The Bukkit {@link ConversationsForwarder}.
  */
-final class BukkitConversationsForwarder implements ConversationsForwarder<JavaPlugin, Player>, Listener {
+public final class BukkitConversationsForwarder implements ConversationsForwarder<JavaPlugin, Player>, Listener {
 
     private static final String FOLIA_GLOBAL_REGION_SCHEDULER = "io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler";
     private static final String FOLIA_ENTITY_SCHEDULER = "io.papermc.paper.threadedregions.scheduler.EntityScheduler";
@@ -32,7 +32,7 @@ final class BukkitConversationsForwarder implements ConversationsForwarder<JavaP
     private Method entitySchedulerRunMethod;
     private boolean entitySchedulerRunTakesRetired;
 
-    BukkitConversationsForwarder() {
+    public BukkitConversationsForwarder() {
         this.folia = isFolia();
         if (this.folia) {
             try {

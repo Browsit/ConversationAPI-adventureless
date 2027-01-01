@@ -2,6 +2,7 @@ package org.browsit.conversations.api;
 
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Predicate;
 import org.browsit.conversations.api.audience.ConversationAudience;
 import org.browsit.conversations.api.data.Conversation;
 import org.browsit.conversations.api.provider.ConversationsProvider;
@@ -10,6 +11,9 @@ import org.browsit.conversations.api.provider.ConversationsProvider;
  * The Conversations class is the main entry point for the API.
  */
 public final class Conversations {
+
+    public static final UUID CONSOLE_UUID = new UUID(0L, 0L);
+    public static final String CONSOLE_NAME = "Server";
 
     private static ConversationsProvider provider;
 
@@ -52,6 +56,38 @@ public final class Conversations {
     public static Conversation create(UUID userId, ConversationAudience audience) {
         validateProvider();
         return Conversations.provider.createConversation(userId, audience);
+    }
+
+    public static Conversation createConsole(ConversationAudience audience) {
+        return create(CONSOLE_UUID, audience);
+    }
+
+    public static boolean isConsole(UUID userId) {
+        return CONSOLE_UUID.equals(userId);
+    }
+
+    public static boolean handleConsoleInput(String rawInput, Predicate<String> isCommand) {
+        if (Conversations.provider == null || rawInput == null) {
+            return false;
+        }
+        final String input = rawInput.trim();
+        if (input.isEmpty()) {
+            return false;
+        }
+        final Optional<Conversation> conversation = getConversationOf(CONSOLE_UUID);
+        if (!conversation.isPresent()) {
+            return false;
+        }
+        final String candidate = input.startsWith("/") ? input.substring(1).trim() : input;
+        if (candidate.isEmpty()) {
+            return false;
+        }
+        final String root = candidate.split("\\s+", 2)[0];
+        if (isCommand != null && isCommand.test(root)) {
+            return false;
+        }
+        conversation.get().handleInput(candidate);
+        return true;
     }
 
     /**
