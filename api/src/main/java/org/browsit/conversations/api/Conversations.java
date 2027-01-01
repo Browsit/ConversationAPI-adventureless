@@ -84,7 +84,7 @@ public final class Conversations {
         }
         final String root = candidate.split("\\s+", 2)[0];
         if (isCommand != null && isCommand.test(root)) {
-            return false;
+            return true;
         }
         conversation.get().handleInput(candidate);
         return true;
