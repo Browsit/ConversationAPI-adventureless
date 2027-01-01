@@ -25,7 +25,7 @@ public class BukkitConversations {
      * Initializes the Conversations API.
      */
     public static void init(JavaPlugin plugin) {
-        if (initialized) throw new IllegalStateException("Conversations(Bukkit) API already initialized");
+        if (initialized) throw new IllegalStateException("ConversationsAPI (Bukkit) already initialized");
         ConversationsProvider provider = ConversationsProviderImpl.create(userId -> new ConversationAudienceImpl(userId, message -> {
             if (Conversations.isConsole(userId)) {
                 Bukkit.getConsoleSender().sendMessage(ChatColor.translateAlternateColorCodes('&', message));
@@ -40,7 +40,7 @@ public class BukkitConversations {
     }
 
     public static void init(JavaPlugin plugin, ConversationsProvider provider) {
-        if (initialized) throw new IllegalStateException("Conversations(Bukkit) API already initialized");
+        if (initialized) throw new IllegalStateException("ConversationsAPI (Bukkit) already initialized");
         Conversations.init(provider);
         new BukkitConversationsForwarder().register(plugin);
         plugin.getServer().getPluginManager().registerEvents(new BukkitConsoleInputListener(plugin), plugin);
@@ -59,7 +59,7 @@ public class BukkitConversations {
      * Cleans up the Conversations API.
      */
     public static void cleanUp() {
-        if (!initialized) throw new IllegalStateException("Conversations(Bukkit) API not initialized");
+        if (!initialized) throw new IllegalStateException("ConversationsAPI (Bukkit) not initialized");
         Conversations.cleanUp();
     }
 }
